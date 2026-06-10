@@ -1,0 +1,56 @@
+# Full grid corresponding to the original experiment entry point.
+datasets:
+  - alibaba1
+  - alibaba5
+  - azure2017_10
+  - azure2019_1
+seeds:
+  - 0
+  - 5
+  - 10
+  - 15
+  - 20
+
+training:
+  look_back: 64
+  batch_size: 64
+  window_batch: 1
+  epochs: 100
+  train_ratio: 0.4
+  learning_rate: 0.001
+  dropout: 0.1
+  temperature: 1.0
+  validate_every: 5
+  early_stopping_patience: 5
+  early_stopping_delta: 0.0001
+
+evaluation:
+  max_validation_batches: null
+  max_test_batches: null
+
+search:
+  horizon:
+    - 64
+    - 96
+    - 196
+    - 256
+    - 336
+  decompose_units:
+    - 128
+    - 256
+  block_number:
+    - 2
+    - 3
+    - 4
+  fusion_units:
+    - 128
+    - 256
+  embed_dim:
+    - 4
+    - 8
+  head_number:
+    - 2
+    - 3
+    - 4
+
+output_dir: outputs/cotf_full

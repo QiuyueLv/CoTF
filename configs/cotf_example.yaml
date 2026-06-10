@@ -1,0 +1,38 @@
+# A small, runnable configuration for checking the complete training pipeline.
+datasets:
+  - alibaba10
+seeds:
+  - 0
+
+training:
+  look_back: 16
+  batch_size: 4
+  window_batch: 1
+  epochs: 1
+  train_ratio: 0.4
+  learning_rate: 0.001
+  dropout: 0.1
+  temperature: 1.0
+  validate_every: 1
+  early_stopping_patience: 3
+  early_stopping_delta: 0.0001
+
+evaluation:
+  max_validation_batches: 2
+  max_test_batches: 2
+
+search:
+  horizon:
+    - 16
+  decompose_units:
+    - 32
+  block_number:
+    - 1
+  fusion_units:
+    - 32
+  embed_dim:
+    - 4
+  head_number:
+    - 2
+
+output_dir: outputs/cotf_example
